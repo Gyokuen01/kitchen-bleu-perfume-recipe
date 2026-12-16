@@ -35,6 +35,11 @@ def note_line(label, notes):
 
 def build_recipe():
     oil_total = sum(weight for _, weight in TOP + HEART + BASE)
+    base_total = sum(weight for _, weight in BASE)
+    # The base must outweigh either lighter layer on its own, or the
+    # dry-down has nothing to hold the citrus and ginger up.
+    assert base_total > sum(weight for _, weight in TOP)
+    assert base_total > sum(weight for _, weight in HEART)
     assert abs(oil_total + ALCOHOL_GRAMS - TOTAL_GRAMS) < 0.001
     lines = [
         "Kitchen Bleu, 30 g (oils weighed to 0.01 g)",
